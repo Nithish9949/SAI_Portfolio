@@ -7,9 +7,9 @@ export const portfolioData = {
     statusBadge: 'Open to Software Engineering Roles',
     intro:
       'Final-year Information Technology student at BV Raju Institute of Technology with a strong foundation in Java, Python, and MySQL. Driven by structured problem-solving and hands-on engineering—translating complex logic into reliable, high-impact software.',
-    profileImage: '/images/profile.jpg',
-    stadiumBackground: '/images/stadium-bg.png',
-    resumeUrl: '/resume/Sai_Nithish_Resume.pdf',
+    profileImage: './images/profile.jpg',
+    stadiumBackground: './images/stadium-bg.png',
+    resumeUrl: './resume/Sai_Nithish_Resume.pdf',
     resumeFilename: 'Sai_Nithish_Resume.pdf',
     email: 'mangalisainithish@gmail.com',
     phone: '+91 9949223657',
