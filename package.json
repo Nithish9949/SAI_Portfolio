@@ -1,5 +1,6 @@
 {
   "name": "sai-nithish-cricket-portfolio",
+  "description": "A cinematic cricket-themed developer portfolio with IPL team themes, built using React and Vite.",
   "private": true,
   "version": "1.0.0",
   "type": "module",
