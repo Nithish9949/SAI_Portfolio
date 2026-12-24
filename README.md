@@ -1,6 +1,22 @@
 # Mangali Sai Nithish — Cricket-Themed Developer Portfolio
 
+A cinematic, responsive developer portfolio for Mangali Sai Nithish, a final-year Information Technology student and aspiring software developer. It combines a cricket-inspired match experience with a modern project showcase, resume download, certifications, skills, contact form, and selectable IPL team themes.
+
 Built with **React + Vite**, **Tailwind CSS**, **Framer Motion**, and **Lucide Icons**.
+
+![Portfolio Preview](public/images/profile.jpg)
+
+## Features
+
+- Cinematic two-stage opening experience
+- Cricket player card and match-broadcast inspired hero
+- Classic Emerald, SRH, RCB, CSK, MI, and GT themes
+- Theme preference saved in local browser storage
+- VideoRAG multimodal AI project and architecture breakdown
+- Skills, education, certifications, and career highlights
+- Resume download and direct email, phone, LinkedIn, and GitHub actions
+- Responsive desktop and mobile presentation
+- Automated GitHub Pages deployment
 
 ## Quick Start
 
