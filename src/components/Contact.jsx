@@ -18,15 +18,7 @@ export default function Contact() {
     e.preventDefault();
     const body = `Hi ${personal.shortName},\n\n${form.message}\n\nBest regards,\n${form.name}`;
     const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(personal.email)}&su=${encodeURIComponent(form.subject)}&body=${encodeURIComponent(body)}`;
-    const opened = window.open(gmailUrl, '_blank', 'noopener,noreferrer');
-
-    if (!opened) {
-      const mailtoUrl = `mailto:${personal.email}?subject=${encodeURIComponent(form.subject)}&body=${encodeURIComponent(body)}`;
-      window.location.href = mailtoUrl;
-      setStatus('Email app opened. Complete the send there.');
-      return;
-    }
-
+    window.location.assign(gmailUrl);
     setStatus('Gmail draft opened. Add the sender and press Send.');
   };
 
