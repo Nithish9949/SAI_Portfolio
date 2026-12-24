@@ -15,6 +15,7 @@ import Footer from './components/Footer';
 import BackToTop from './components/BackToTop';
 import { portfolioData } from './data/portfolioData';
 import ScrollReveal from './components/ScrollReveal';
+import ScrollStory from './components/ScrollStory';
 
 export default function App() {
   const [entered, setEntered] = useState(false);
@@ -39,6 +40,7 @@ export default function App() {
         className={`min-h-screen bg-obsidian text-slate-100 transition-opacity duration-700 ${entered ? 'opacity-100' : 'opacity-0'}`}
       >
         <Navbar />
+        <ScrollStory />
         <main className="relative stadium-glow boundary-grid">
           <ScrollReveal>
             <InningsHero />
