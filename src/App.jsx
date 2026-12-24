@@ -16,6 +16,7 @@ import BackToTop from './components/BackToTop';
 import { portfolioData } from './data/portfolioData';
 import ScrollReveal from './components/ScrollReveal';
 import ScrollStory from './components/ScrollStory';
+import CinematicEnhancements from './components/CinematicEnhancements';
 
 export default function App() {
   const [entered, setEntered] = useState(false);
@@ -41,6 +42,7 @@ export default function App() {
       >
         <Navbar />
         <ScrollStory />
+        <CinematicEnhancements />
         <main className="relative stadium-glow boundary-grid">
           <ScrollReveal>
             <InningsHero />
