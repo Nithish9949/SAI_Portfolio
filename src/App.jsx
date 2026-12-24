@@ -14,6 +14,7 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import BackToTop from './components/BackToTop';
 import { portfolioData } from './data/portfolioData';
+import ScrollReveal from './components/ScrollReveal';
 
 export default function App() {
   const [entered, setEntered] = useState(false);
@@ -39,15 +40,33 @@ export default function App() {
       >
         <Navbar />
         <main className="relative stadium-glow boundary-grid">
-          <InningsHero />
-          <PitchDivider />
-          <About />
-          <AcademicScorecard />
-          <PlayingXI />
-          <MatchHighlights />
-          <ExperienceTimeline />
-          <CareerHighlights />
-          <Contact />
+          <ScrollReveal>
+            <InningsHero />
+          </ScrollReveal>
+          <ScrollReveal>
+            <PitchDivider />
+          </ScrollReveal>
+          <ScrollReveal>
+            <About />
+          </ScrollReveal>
+          <ScrollReveal>
+            <AcademicScorecard />
+          </ScrollReveal>
+          <ScrollReveal>
+            <PlayingXI />
+          </ScrollReveal>
+          <ScrollReveal>
+            <MatchHighlights />
+          </ScrollReveal>
+          <ScrollReveal>
+            <ExperienceTimeline />
+          </ScrollReveal>
+          <ScrollReveal>
+            <CareerHighlights />
+          </ScrollReveal>
+          <ScrollReveal>
+            <Contact />
+          </ScrollReveal>
         </main>
         <Footer />
         <BackToTop />
