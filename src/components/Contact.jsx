@@ -5,6 +5,7 @@ import { portfolioData } from '../data/portfolioData';
 export default function Contact() {
   const { personal } = portfolioData;
   const [copied, setCopied] = useState('');
+  const [status, setStatus] = useState('');
   const [form, setForm] = useState({ name: '', subject: '', message: '' });
 
   const handleCopy = (value, key) => {
@@ -16,7 +17,30 @@ export default function Contact() {
   const handleSubmit = (e) => {
     e.preventDefault();
     const body = `Hi ${personal.shortName},\n\n${form.message}\n\nBest regards,\n${form.name}`;
-    window.location.href = `mailto:${personal.email}?subject=${encodeURIComponent(form.subject)}&body=${encodeURIComponent(body)}`;
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(personal.email)}&su=${encodeURIComponent(form.subject)}&body=${encodeURIComponent(body)}`;
+    const opened = window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+
+    if (!opened) {
+      const mailtoUrl = `mailto:${personal.email}?subject=${encodeURIComponent(form.subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailtoUrl;
+      setStatus('Email app opened. Complete the send there.');
+      return;
+    }
+
+    setStatus('Gmail draft opened. Add the sender and press Send.');
+  };
+
+  const copyDraft = async () => {
+    const draft = `To: ${personal.email}\nSubject: ${form.subject}\n\n${form.message}\n\nBest regards,\n${form.name}`;
+
+    try {
+      await navigator.clipboard.writeText(draft);
+      setCopied('draft');
+      setStatus('Email draft copied to clipboard.');
+      setTimeout(() => setCopied(''), 2000);
+    } catch {
+      setStatus('Clipboard access was blocked. Copy the fields manually.');
+    }
   };
 
   return (
@@ -104,7 +128,7 @@ export default function Contact() {
               <form onSubmit={handleSubmit} className="p-6 rounded-2xl bg-obsidian/75 border border-slate-800 space-y-4">
                 <div className="flex items-center justify-between pb-2 border-b border-slate-800/80">
                   <span className="font-mono text-xs uppercase tracking-wider text-emerald-400">Quick Pitch</span>
-                  <span className="text-xs text-slate-400">Opens your email client</span>
+                  <span className="text-xs text-slate-400">Opens a Gmail draft</span>
                 </div>
                 <div>
                   <label htmlFor="name" className="block text-xs font-medium text-slate-300 mb-1.5">Your Name</label>
@@ -147,8 +171,20 @@ export default function Contact() {
                   className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm bg-emerald-500 text-slate-950 hover:bg-emerald-400 transition-colors"
                 >
                   <Send className="w-4 h-4" />
-                  Compose Email to {personal.shortName}
+                  Open Gmail Draft
                 </button>
+                <button
+                  type="button"
+                  onClick={copyDraft}
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold border border-slate-700 bg-slate-900/60 text-slate-200 hover:border-emerald-400/50 hover:text-emerald-300 transition-colors"
+                >
+                  {copied === 'draft' ? <><Check className="w-4 h-4" />Draft Copied</> : 'Copy Email Draft'}
+                </button>
+                {status && (
+                  <p role="status" className="text-center text-xs text-emerald-300">
+                    {status}
+                  </p>
+                )}
               </form>
             </div>
           </div>
