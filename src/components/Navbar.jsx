@@ -37,7 +37,7 @@ export default function Navbar() {
             <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-emerald-500/20 to-emerald-400/5 border border-emerald-500/40 flex items-center justify-center font-mono font-bold text-sm text-emerald-400 group-hover:border-emerald-400 transition-colors">
               {portfolioData.personal.initials}
             </div>
-            <div className="leading-tight">
+            <div className="hidden min-w-0 leading-tight xs:block sm:block">
               <span className="block font-display font-bold text-sm sm:text-base text-white">
                 {portfolioData.personal.shortName}
               </span>

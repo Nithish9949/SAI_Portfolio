@@ -18,7 +18,7 @@ export default function Landing({ onEnter }) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0, scale: 1.02 }}
       transition={{ duration: 0.7 }}
-      className="fixed inset-0 z-[60] overflow-hidden bg-[#05080f]"
+      className="fixed inset-0 z-[60] overflow-y-auto bg-[#05080f]"
     >
       <motion.img
         src={personal.stadiumBackground}
@@ -69,7 +69,7 @@ export default function Landing({ onEnter }) {
                 Welcome to my innings
               </span>
             </div>
-            <h1 className="max-w-3xl font-display text-[clamp(3.25rem,9vw,7.5rem)] font-bold leading-[0.82] tracking-[-0.055em] text-white">
+            <h1             className="max-w-3xl font-display text-[clamp(2.75rem,14vw,7.5rem)] font-bold leading-[0.82] tracking-[-0.055em] text-white">
               SAI
               <span className="block text-outline">NITHISH</span>
             </h1>

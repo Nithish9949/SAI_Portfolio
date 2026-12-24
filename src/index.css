@@ -61,6 +61,36 @@ body {
   background-color: #05080f;
   color: #f8fafc;
   overflow-x: hidden;
+  min-width: 320px;
+}
+
+@media (max-width: 767px) {
+  header .md\:hidden + div,
+  header nav {
+    min-width: 0;
+  }
+
+  .glass-card,
+  .glass-card-hover {
+    min-width: 0;
+  }
+
+  #hero,
+  #landing,
+  #about,
+  #academics,
+  #skills,
+  #projects,
+  #achievements,
+  #contact {
+    overflow-x: hidden;
+  }
+
+  .hero-grid,
+  .boundary-grid,
+  .landing-lines {
+    background-size: 32px 32px;
+  }
 }
 
 html {

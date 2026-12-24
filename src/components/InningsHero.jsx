@@ -8,13 +8,13 @@ export default function InningsHero() {
   const [imgError, setImgError] = useState(false);
 
   return (
-    <section id="hero" className="relative min-h-[calc(100vh-4rem)] overflow-hidden border-b border-white/[0.06]">
+    <section id="hero" className="relative min-h-[calc(100svh-4rem)] overflow-hidden border-b border-white/[0.06]">
       <div className="absolute inset-0 bg-[linear-gradient(120deg,rgba(16,185,129,.09),transparent_28%),radial-gradient(circle_at_78%_48%,rgba(56,189,248,.09),transparent_24%)]" />
       <div className="hero-grid absolute inset-0 opacity-30" />
 
-      <div className="relative mx-auto min-h-[calc(100vh-4rem)] max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="grid min-h-[calc(100vh-4rem)] items-stretch md:grid-cols-[1.08fr_.92fr]">
-          <div className="relative z-10 flex flex-col justify-center py-16 lg:py-10">
+      <div className="relative mx-auto min-h-[calc(100svh-4rem)] max-w-7xl px-5 sm:px-8 lg:px-12">
+        <div className="grid min-h-[calc(100svh-4rem)] items-stretch md:grid-cols-[1.08fr_.92fr]">
+          <div className="relative z-10 flex flex-col justify-center py-14 sm:py-16 lg:py-10">
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
@@ -34,7 +34,7 @@ export default function InningsHero() {
               initial={{ opacity: 0, y: 25 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.25, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className="max-w-4xl font-display text-[clamp(3.7rem,8.2vw,7.8rem)] font-bold leading-[0.86] tracking-[-0.065em] text-white"
+              className="max-w-4xl font-display text-[clamp(3.15rem,12vw,7.8rem)] font-bold leading-[0.86] tracking-[-0.065em] text-white md:text-[clamp(3.7rem,8.2vw,7.8rem)]"
             >
               Code.
               <span className="block text-emerald-400">Craft.</span>
@@ -91,7 +91,7 @@ export default function InningsHero() {
             initial={{ opacity: 0, x: 35 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.35, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="relative mt-10 h-[430px] flex items-end justify-center overflow-hidden md:mt-0 md:h-auto"
+            className="relative mt-2 h-[360px] flex items-end justify-center overflow-hidden sm:h-[430px] md:mt-0 md:h-auto"
           >
             <div className="absolute bottom-[8%] left-1/2 h-[68%] w-[76%] -translate-x-1/2 rounded-[50%] border border-emerald-400/20" />
             <div className="absolute bottom-[14%] left-1/2 h-[54%] w-[62%] -translate-x-1/2 rounded-[50%] border border-sky-400/10" />
@@ -115,12 +115,12 @@ export default function InningsHero() {
               )}
             </div>
 
-            <div className="absolute right-0 top-[16%] z-20 border-l border-emerald-400/40 pl-4">
+            <div className="absolute right-0 top-[16%] z-20 hidden border-l border-emerald-400/40 pl-4 sm:block">
               <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-slate-500">Specialist in</p>
               <p className="mt-1 font-mono text-xs font-bold text-white">A.I. · RAG · Python</p>
             </div>
 
-            <div className="absolute bottom-10 left-0 z-20 flex gap-2">
+            <div className="absolute bottom-4 left-1/2 z-20 hidden -translate-x-1/2 gap-2 sm:flex md:left-0 md:-translate-x-0 md:bottom-10">
               {scoreboard.slice(0, 3).map((item) => (
                 <div key={item.label} className="min-w-[105px] rounded-xl border border-white/10 bg-[#09101d]/85 px-3 py-3 backdrop-blur-md">
                   <p className="font-mono text-[8px] uppercase tracking-[0.16em] text-slate-500">{item.label}</p>
